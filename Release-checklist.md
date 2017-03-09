@@ -1,11 +1,11 @@
 1. Bump the `tcod` (and/or `tcod-sys` version where appropriate) version following http://semver.org/
 1. Bump the version in the Usage part of the README, too!
+1. Git commit -m "Bump tcod to $version"
 3. Run `make package`
 4. Check that `target/package/tcod-$version` appears sane (e.g. it's not taking up 20MB)
-2. Push the bump commit to github: `git push`
+6. Create a tag for the new version: `git tag -a -m "Release version v${VERSION}" v$VERSION` (e.g. `git tag v3.4.6`)
+6. git push --follow-tags
 5. Run `cargo publish`
-6. Create a tag for the new version: `git tag v$version` (e.g. `git tag v3.4.6`)
-7. Push the the tag: `git push --tags`
 8. Add the release notes:
    * Go to: https://github.com/tomassedovic/tcod-rs/releases
    * Click the `Draft a new release` button
