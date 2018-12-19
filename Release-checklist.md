@@ -10,7 +10,7 @@
    * `cargo build --release`
    * `cargo build --examples`
    * `cargo test`
-1. Git commit -m "Bump tcod to $version"
+1. `git commit -m "Bump tcod to $version"`
 1. Create a pull request for the version bump commit
    * Verify the CI passes
    * Merge it
