@@ -1,12 +1,25 @@
-1. Bump the `tcod` (and/or `tcod-sys` version where appropriate) version following http://semver.org/
-1. Bump the version in the Usage part of the README, too!
+1. (optional) Bump the `tcod-sys` version in `tcod_sys/Cargo.toml`  following http://semver.org/
+1. (optional) Publish `tcod-sys` to crates.io if we have a new version:
+   * `cd tcod_sys && cargo package && ls -alh target/package/`
+   * `cargo publish`
+   * Check the [tcod-sys crates.io page](https://crates.io/crates/tcod-sys)
+1. Bump the `tcod` version following http://semver.org/
+1. Bump the tcod version in the `How to use this` part of the `README`, too!
+1. Verify everything builds fine:
+   * `cargo build`
+   * `cargo build --release`
+   * `cargo build --examples`
+   * `cargo test`
 1. Git commit -m "Bump tcod to $version"
-3. Run `make package`
-4. Check that `target/package/tcod-$version` appears sane (e.g. it's not taking up 20MB)
-6. Create a tag for the new version: `git tag -a -m "Release version v${VERSION}" v$VERSION` (e.g. `git tag v3.4.6`)
-6. git push --follow-tags
-5. Run `cargo publish`
-8. Add the release notes:
+1. Create a pull request for the version bump commit
+   * Verify the CI passes
+   * Merge it
+1. Run `make package`
+1. Check that `target/package/tcod-$version` appears sane (e.g. it's not taking up 20MB)
+1. Create a tag for the new version: `git tag -a -m "Release version v${VERSION}" v$VERSION` (e.g. `git tag v3.4.6`)
+1. git push --follow-tags
+1. Run `cargo publish`
+1. Add the release notes:
    * Go to: https://github.com/tomassedovic/tcod-rs/releases
    * Click the `Draft a new release` button
    * Select the new tag from the `Tag version` dropdown
