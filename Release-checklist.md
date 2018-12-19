@@ -17,7 +17,7 @@
 1. Run `make package`
 1. Check that `target/package/tcod-$version` appears sane (e.g. it's not taking up 20MB)
 1. Create a tag for the new version: `git tag -a -m "Release version v${VERSION}" v$VERSION` (e.g. `git tag v3.4.6`)
-1. git push --follow-tags
+1. Push the tag: `git push --follow-tags`
 1. Run `cargo publish`
 1. Add the release notes:
    * Go to: https://github.com/tomassedovic/tcod-rs/releases
